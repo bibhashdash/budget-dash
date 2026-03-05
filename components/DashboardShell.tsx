@@ -13,7 +13,7 @@ export default function DashboardShell({ user, children }: DashboardShellProps) 
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex h-screen overflow-hidden bg-gray-50">
       {/* Mobile backdrop */}
       {mobileOpen && (
         <div
@@ -50,7 +50,7 @@ export default function DashboardShell({ user, children }: DashboardShellProps) 
           <span className="text-base font-semibold text-gray-900 tracking-tight">Budget Dash</span>
         </header>
 
-        <main className="flex-1 px-4 py-6 lg:px-8 lg:py-8">{children}</main>
+        <main className="flex-1 overflow-y-auto px-4 py-6 lg:px-8 lg:py-8">{children}</main>
       </div>
     </div>
   );

@@ -12,13 +12,6 @@ export default async function AccountsPage() {
 
   return (
     <div className="max-w-2xl">
-      <div className="mb-8">
-        <h1 className="text-2xl font-semibold text-gray-900">Accounts</h1>
-        <p className="text-gray-500 mt-1">
-          Add your bank accounts and choose which ones count towards your safe to spend.
-        </p>
-      </div>
-
       <BankAccountList initial={accounts} />
     </div>
   );

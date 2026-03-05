@@ -2,7 +2,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { Frequency } from "@prisma/client";
 import Link from "next/link";
-import SafeToSpend from "@/components/SafeToSpend";
+import OverviewWidget from "@/components/OverviewWidget";
 
 function getPeriodStart(nextPayDate: Date, frequency: Frequency): Date {
   const d = new Date(nextPayDate);
@@ -63,12 +63,15 @@ export default async function DashboardPage() {
 
   const periodStart = getPeriodStart(income.nextPayDate, income.frequency);
 
-  const outgoings = await prisma.outgoing.findMany({
-    where: {
-      userId,
-      date: { gte: periodStart, lte: income.nextPayDate },
-    },
-  });
+  const [outgoings, budgets] = await Promise.all([
+    prisma.outgoing.findMany({
+      where: { userId, date: { gte: periodStart, lte: income.nextPayDate } },
+    }),
+    prisma.expense.findMany({
+      where: { userId, recurring: true },
+      orderBy: { dueDayOfMonth: "asc" },
+    }),
+  ]);
 
   const totalOutgoings = outgoings.reduce((sum, o) => sum + o.amount, 0);
   const daysUntilPayDay = getDaysUntilPayDay(income.nextPayDate);
@@ -82,11 +85,18 @@ export default async function DashboardPage() {
         </p>
       </div>
 
-      <SafeToSpend
+      <OverviewWidget
         totalBalance={totalBalance}
         totalOutgoings={totalOutgoings}
         nextPayDate={income.nextPayDate.toISOString()}
         daysUntilPayDay={daysUntilPayDay}
+        budgets={budgets.map((b) => ({
+          id: b.id,
+          name: b.name,
+          amount: b.amount,
+          dueDayOfMonth: b.dueDayOfMonth,
+          category: b.category,
+        }))}
       />
     </div>
   );
