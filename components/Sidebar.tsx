@@ -17,6 +17,16 @@ const navItems = [
     ),
   },
   {
+    label: "Accounts",
+    href: "/dashboard/accounts",
+    icon: (
+      <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24" className="shrink-0">
+        <rect x="2" y="5" width="20" height="14" rx="2" />
+        <path d="M2 10h20" />
+      </svg>
+    ),
+  },
+  {
     label: "Income",
     href: "/dashboard/income",
     icon: (
@@ -26,13 +36,22 @@ const navItems = [
     ),
   },
   {
-    label: "Expenses",
-    href: "/dashboard/expenses",
+    label: "Budgets",
+    href: "/dashboard/budgets",
     icon: (
       <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24" className="shrink-0">
         <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
         <rect x="9" y="3" width="6" height="4" rx="1" />
         <path d="M9 12h6M9 16h4" />
+      </svg>
+    ),
+  },
+  {
+    label: "Outgoings",
+    href: "/dashboard/outgoings",
+    icon: (
+      <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" viewBox="0 0 24 24" className="shrink-0">
+        <path d="M12 5v14M19 12l-7 7-7-7" />
       </svg>
     ),
   },
